@@ -18,7 +18,7 @@ interface ExportItem {
 const PastExports = () => {
   const navigate = useNavigate();
   const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null);
-  const [selectedItem, setSelectedItem] = useState<ExportItem | null>(null);
+  const [, setSelectedItem] = useState<ExportItem | null>(null);
 
   // Mock data - replace with actual data from your backend
   const exports: ExportItem[] = [
@@ -83,7 +83,7 @@ const PastExports = () => {
       <Box sx={{ flex: 1, p: 2, overflow: 'auto' }}>
         <Grid container spacing={2}>
           {exports.map((item) => (
-            <Grid item xs={12} sm={6} md={4} lg={3} key={item.id}>
+            <Grid size={{ xs: 12, sm: 6, md: 4, lg: 3 }} key={item.id}>
               <Paper
                 elevation={3}
                 sx={{
